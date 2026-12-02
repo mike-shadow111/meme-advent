@@ -84,7 +84,7 @@ const pad=n=>String(n).padStart(2,'0');
 // Состояние приходит с сервера. Будущих конвертов в файлах сайта просто нет, их нельзя «подсмотреть».
 async function refresh(){
   try{
-    const r=await fetch('state.json?t='+Date.now(),{cache:'no-store'});
+    const r=await fetch('/api/state?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw 0;const s=await r.json();
     offset=s.now-Date.now();const grew=s.open!==state.open||!loaded;
     state=s;loaded=true;if(grew)render();tick();
@@ -115,7 +115,7 @@ function deny(b,d){
 }
 async function show(d,btn){
   let m;
-  try{const r=await fetch('days/'+pad(d)+'.json',{cache:'no-store'});if(!r.ok)throw 0;m=await r.json()}
+  try{const r=await fetch('/api/day?d='+d,{cache:'no-store'});if(!r.ok)throw 0;m=await r.json()}
   catch(e){$('status').textContent='Конверт не открылся, попробуйте ещё раз';return}
   $('emoji').textContent=m.emoji;$('when').textContent=d+' декабря · '+m.when;$('title').textContent=m.title;
   $('text').textContent=m.text;$('wish').textContent='🎄 '+m.wish;

@@ -4,15 +4,12 @@
 
 ## Как устроена защита от «подглядывания»
 Содержимое конвертов лежит в репозитории только в зашифрованном виде (`content/days.enc.json`, AES-256-GCM).
-Ключ хранится в секрете GitHub Actions `ADVENT_KEY`. Каждую полночь по Москве workflow расшифровывает только открытые дни
-и публикует их. В опубликованном сайте будущих конвертов нет вообще: их нельзя достать ни через DevTools, ни через исходники.
+Ключ хранится в переменной окружения Vercel `ADVENT_KEY`. Серверная функция `/api/day` расшифровывает конверт только после
+00:00 по Москве его дня, раньше она отвечает 404. Будущих конвертов нет ни в исходниках, ни в ответах сервера.
 
-## Запуск
-1. Settings → Pages → Source: GitHub Actions.
-2. Settings → Secrets and variables → Actions → New secret: `ADVENT_KEY` = значение ключа.
-3. Actions → «Open today's envelope» → Run workflow.
-
-GitHub запускает расписание с задержкой (обычно минуты), поэтому конверт может появиться в 00:05–00:30. Для запаса в workflow четыре запуска за ночь.
+## Запуск (Vercel)
+1. Add New → Project → выбрать этот репозиторий, Framework: Other.
+2. Environment Variables: `ADVENT_KEY` = ключ. Deploy.
 
 ## Как добавить видео или поменять текст
 Правится приватный `plain.json` (его нет в репо), затем: `ADVENT_KEY=... python tools/encrypt.py plain.json`, commit, push.
