@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&subset=cyrillic&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Nunito,system-ui,sans-serif;color:#fdf6e9;min-height:100vh;background:radial-gradient(circle at 50% -10%,#27508a,#0d1b33 60%,#08101f) fixed;padding:24px 16px 48px}
+body{font-family:Nunito,system-ui,sans-serif;color:#fdf6e9;min-height:100vh;background:radial-gradient(circle at 20% 10%,#ffffff14 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 50% -10%,#2a5a9c,#0d1b33 60%,#08101f) fixed;padding:24px 16px 48px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 #snow i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite;opacity:.7}
 @keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
@@ -16,25 +16,28 @@ body{font-family:Nunito,system-ui,sans-serif;color:#fdf6e9;min-height:100vh;back
 .lights b{width:12px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 1.6s infinite alternate;animation-delay:var(--d)}
 @keyframes blink{to{opacity:.3}}
 header{text-align:center;margin-bottom:24px;position:relative;z-index:2}
-h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2rem,7vw,3.6rem);color:#ffd977;line-height:1.3}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2.2rem,8vw,4rem);color:#ffd977;line-height:1.25;text-shadow:0 0 22px #ffb84766,0 3px 0 #7a1427}
 header p{margin-top:8px;opacity:.9}
 #status{font-weight:900;min-height:1.5em}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px;max-width:900px;margin:0 auto;position:relative;z-index:2}
-.env{aspect-ratio:1.25;border:0;border-radius:10px;position:relative;cursor:pointer;color:#fff;background:var(--b);box-shadow:0 4px 10px #0006;transition:transform .2s;font:900 1.7rem Nunito,sans-serif;overflow:hidden}
-.env::before{content:"";position:absolute;inset:0 0 40% 0;background:var(--f);clip-path:polygon(0 0,100% 0,50% 100%)}
-.env span{position:absolute;left:0;right:0;bottom:12%;text-shadow:0 1px 3px #0008}
-.env i{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#ffd977;color:#a3243b;font:normal 14px/26px sans-serif;z-index:1}
-.env:nth-child(3n+1){--b:#a3243b;--f:#c13a52}
-.env:nth-child(3n+2){--b:#1d6b4f;--f:#2b8a67}
-.env:nth-child(3n){--b:#2c4a8c;--f:#4467ad}
-.env:hover:not(.locked){transform:translateY(-4px) rotate(-2deg)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.env{aspect-ratio:1.3;border:0;border-radius:12px;position:relative;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--b),var(--b2));box-shadow:0 6px 14px #0007,inset 0 0 0 1px #ffffff22;transition:transform .2s;overflow:hidden}
+.env::before{content:"";position:absolute;inset:0 0 38% 0;background:linear-gradient(180deg,var(--f),var(--b));clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 2px #0005)}
+.env::after{content:"";position:absolute;left:0;right:0;top:56%;height:7px;background:linear-gradient(90deg,#c9962b,#ffe08a,#c9962b);opacity:.9}
+.env .seal{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:2;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d9a52e 70%);border:2px solid #fff6;color:#7a1427;font:900 17px/34px Nunito,sans-serif;box-shadow:0 2px 6px #0008}
+.env .em{position:absolute;left:0;right:0;bottom:8%;font-size:1.25rem;line-height:1;z-index:2}
+.env:nth-child(3n+1){--b:#a3243b;--b2:#7d1630;--f:#c8415a}
+.env:nth-child(3n+2){--b:#1d6b4f;--b2:#10503a;--f:#34a07a}
+.env:nth-child(3n){--b:#2c4a8c;--b2:#1d3366;--f:#5276bd}
+.env:hover:not(.locked){transform:translateY(-5px) rotate(-2deg)}
 .env:focus-visible{outline:3px solid #ffd977;outline-offset:3px}
-.locked{filter:saturate(.3) brightness(.65);cursor:not-allowed}
-.fresh{box-shadow:0 0 0 3px #ffd977,0 0 26px #ffd977;animation:pulse 1.4s infinite alternate}
+.locked{filter:saturate(.25) brightness(.6);cursor:not-allowed}
+.locked .seal{font-size:15px}
+.fresh{box-shadow:0 0 0 3px #ffd977,0 0 30px #ffd977;animation:pulse 1.4s infinite alternate}
 @keyframes pulse{to{transform:scale(1.06)}}
 .seen{background:#fdf6e9;color:#a3243b}
-.seen::before{background:#f0dfc0}
-.seen span{text-shadow:none}
+.seen::before{background:#efdcb8;filter:none}
+.seen::after{display:none}
+.seen .seal{background:#fff;color:#1d6b4f;border-color:#1d6b4f55}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 dialog{margin:auto;width:min(460px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;border:6px solid #a3243b;border-radius:24px;padding:24px 20px;background:#fdf6e9;color:#1b2540;text-align:center}
@@ -77,6 +80,7 @@ footer{text-align:center;margin-top:32px;font-size:.85rem;opacity:.7;position:re
 </dialog>
 <script>
 const $=id=>document.getElementById(id), KEY='meme-advent-2026', HOSTS=['vk.com','vkvideo.ru','www.youtube.com','rutube.ru'];
+let emo={};try{emo=JSON.parse(localStorage.getItem(KEY+'-e'))||{}}catch(e){}
 let seen=[],state={open:0,next:null},offset=0,loaded=false;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const pad=n=>String(n).padStart(2,'0');
@@ -95,7 +99,7 @@ function render(){
   for(let d=1;d<=31;d++){
     const b=document.createElement('button'),ok=d<=state.open,s=ok&&seen.includes(d);
     b.className='env'+(ok?'':' locked')+(ok&&d===state.open&&!s?' fresh':'')+(s?' seen':'');
-    b.innerHTML='<i>'+(ok?(s?'✓':'★'):'🔒')+'</i><span>'+d+'</span>';
+    b.innerHTML='<span class="seal">'+(ok?d:'🔒')+'</span>'+(s&&emo[d]?'<span class="em">'+emo[d]+'</span>':'');
     b.setAttribute('aria-label',d+' декабря'+(ok?'':', закрыто'));
     b.onclick=()=>ok?show(d,b):deny(b,d);
     $('grid').append(b);
@@ -115,8 +119,8 @@ function deny(b,d){
 }
 async function show(d,btn){
   let m;
-  try{const r=await fetch('/api/day?d='+d,{cache:'no-store'});if(!r.ok)throw 0;m=await r.json()}
-  catch(e){$('status').textContent='Конверт не открылся, попробуйте ещё раз';return}
+  try{const r=await fetch('/api/day?d='+d,{cache:'no-store'});if(r.status===500)throw 'key';if(!r.ok)throw 0;m=await r.json()}
+  catch(e){$('status').textContent=e==='key'?'Сервер без ключа: на Vercel не задана переменная ADVENT_KEY':'Конверт не открылся, попробуйте ещё раз';return}
   $('emoji').textContent=m.emoji;$('when').textContent=d+' декабря · '+m.when;$('title').textContent=m.title;
   $('text').textContent=m.text;$('wish').textContent='🎄 '+m.wish;
   const box=$('media');box.textContent='';box.className='';
@@ -132,6 +136,7 @@ async function show(d,btn){
     }
   }
   const s=document.createElement('a');s.href=m.source;s.target='_blank';s.rel='noopener';s.textContent='Откуда инфа →';links.append(s);
+  emo[d]=m.emoji;try{localStorage.setItem(KEY+'-e',JSON.stringify(emo))}catch(e){}
   if(!seen.includes(d)){seen.push(d);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
   render();$('card').showModal();
 }
