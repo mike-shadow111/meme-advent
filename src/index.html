@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мемный адвент 2026</title>
+<meta name="description" content="31 конверт, 31 мем Рунета 2026 года. Каждый открывается в полночь по Москве.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&subset=cyrillic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:#fdf6e9;min-height:100vh;background:radial-gradient(circle at 50% -10%,#27508a,#0d1b33 60%,#08101f) fixed;padding:24px 16px 48px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#snow i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
+.lights{display:flex;justify-content:space-around;max-width:900px;margin:0 auto 12px}
+.lights b{width:12px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 1.6s infinite alternate;animation-delay:var(--d)}
+@keyframes blink{to{opacity:.3}}
+header{text-align:center;margin-bottom:24px;position:relative;z-index:2}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2rem,7vw,3.6rem);color:#ffd977;line-height:1.3}
+header p{margin-top:8px;opacity:.9}
+#status{font-weight:900;min-height:1.5em}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.env{aspect-ratio:1.25;border:0;border-radius:10px;position:relative;cursor:pointer;color:#fff;background:var(--b);box-shadow:0 4px 10px #0006;transition:transform .2s;font:900 1.7rem Nunito,sans-serif;overflow:hidden}
+.env::before{content:"";position:absolute;inset:0 0 40% 0;background:var(--f);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env span{position:absolute;left:0;right:0;bottom:12%;text-shadow:0 1px 3px #0008}
+.env i{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#ffd977;color:#a3243b;font:normal 14px/26px sans-serif;z-index:1}
+.env:nth-child(3n+1){--b:#a3243b;--f:#c13a52}
+.env:nth-child(3n+2){--b:#1d6b4f;--f:#2b8a67}
+.env:nth-child(3n){--b:#2c4a8c;--f:#4467ad}
+.env:hover:not(.locked){transform:translateY(-4px) rotate(-2deg)}
+.env:focus-visible{outline:3px solid #ffd977;outline-offset:3px}
+.locked{filter:saturate(.3) brightness(.65);cursor:not-allowed}
+.fresh{box-shadow:0 0 0 3px #ffd977,0 0 26px #ffd977;animation:pulse 1.4s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.seen{background:#fdf6e9;color:#a3243b}
+.seen::before{background:#f0dfc0}
+.seen span{text-shadow:none}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+dialog{margin:auto;width:min(460px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;border:6px solid #a3243b;border-radius:24px;padding:24px 20px;background:#fdf6e9;color:#1b2540;text-align:center}
+dialog::backdrop{background:#050a14cc}
+#emoji{font-size:3.6rem}
+#when{font-size:.85rem;font-weight:700;color:#1d6b4f;text-transform:uppercase}
+dialog h2{margin:6px 0 12px;font-size:1.45rem}
+.media{border-radius:14px;overflow:hidden;background:#101a30;margin:0 auto 14px}
+.media iframe{display:block;width:100%;border:0}
+.media.v{max-width:260px;aspect-ratio:9/16}.media.h{aspect-ratio:16/9}
+.media iframe{height:100%}
+#text{line-height:1.55;text-align:left}
+#wish{margin-top:14px;background:#ffe9b0;border-radius:14px;padding:12px;font-weight:700}
+#links{margin-top:12px;font-size:.9rem}
+#links a{color:#2c4a8c;margin:0 8px}
+dialog button.close{display:block;margin:16px auto 0;padding:10px 28px;border:0;border-radius:99px;background:#a3243b;color:#fff;font:900 1rem Nunito,sans-serif;cursor:pointer}
+footer{text-align:center;margin-top:32px;font-size:.85rem;opacity:.7;position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"></div>
+<header>
+  <h1>Мемный адвент 2026</h1>
+  <p>31 конверт, 31 мем года. Новый открывается в полночь по Москве 🎄</p>
+  <p id="status">Загружаем конверты…</p>
+</header>
+<main id="grid"></main>
+<footer>Фанатский проект. Описания пересказаны по открытым источникам, ссылка в каждом конверте. Видео подгружаются с VK Видео.</footer>
+<dialog id="card" aria-labelledby="title">
+  <div id="emoji" aria-hidden="true"></div>
+  <div id="when"></div>
+  <h2 id="title"></h2>
+  <div id="media"></div>
+  <p id="text"></p>
+  <p id="wish"></p>
+  <p id="links"></p>
+  <button class="close" id="close">Закрыть</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), KEY='meme-advent-2026', HOSTS=['vk.com','vkvideo.ru','www.youtube.com','rutube.ru'];
+let seen=[],state={open:0,next:null},offset=0,loaded=false;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
+const pad=n=>String(n).padStart(2,'0');
+
+// Состояние приходит с сервера. Будущих конвертов в файлах сайта просто нет, их нельзя «подсмотреть».
+async function refresh(){
+  try{
+    const r=await fetch('state.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;const s=await r.json();
+    offset=s.now-Date.now();const grew=s.open!==state.open||!loaded;
+    state=s;loaded=true;if(grew)render();tick();
+  }catch(e){$('status').textContent='Не получилось загрузить, пробуем ещё раз…'}
+}
+function render(){
+  $('grid').textContent='';
+  for(let d=1;d<=31;d++){
+    const b=document.createElement('button'),ok=d<=state.open,s=ok&&seen.includes(d);
+    b.className='env'+(ok?'':' locked')+(ok&&d===state.open&&!s?' fresh':'')+(s?' seen':'');
+    b.innerHTML='<i>'+(ok?(s?'✓':'★'):'🔒')+'</i><span>'+d+'</span>';
+    b.setAttribute('aria-label',d+' декабря'+(ok?'':', закрыто'));
+    b.onclick=()=>ok?show(d,b):deny(b,d);
+    $('grid').append(b);
+  }
+}
+function tick(){
+  if(!loaded)return;
+  if(state.open>=31){$('status').textContent='Все 31 конверт открыты. С Новым годом! 🥂';return}
+  const ms=state.next-(Date.now()+offset);
+  if(ms<=0){$('status').textContent='Конверт уже в пути, сейчас откроется…';return}
+  const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('status').textContent=(state.open?'Открыто: '+state.open+' из 31. ':'')+'Следующий через '+pad(h)+':'+pad(m)+':'+pad(s);
+}
+function deny(b,d){
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  $('status').textContent='Конверт №'+d+' откроется '+d+' декабря в 00:00 по Москве 🎅';setTimeout(tick,2500);
+}
+async function show(d,btn){
+  let m;
+  try{const r=await fetch('days/'+pad(d)+'.json',{cache:'no-store'});if(!r.ok)throw 0;m=await r.json()}
+  catch(e){$('status').textContent='Конверт не открылся, попробуйте ещё раз';return}
+  $('emoji').textContent=m.emoji;$('when').textContent=d+' декабря · '+m.when;$('title').textContent=m.title;
+  $('text').textContent=m.text;$('wish').textContent='🎄 '+m.wish;
+  const box=$('media');box.textContent='';box.className='';
+  const links=$('links');links.textContent='';
+  if(m.media){
+    let u;try{u=new URL(m.media.url)}catch(e){}
+    if(u&&HOSTS.includes(u.hostname)){
+      box.className='media '+m.media.ratio;
+      const f=document.createElement('iframe');f.src=u.href;f.loading='lazy';f.title=m.title;
+      f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='no-referrer';
+      box.append(f);
+      const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent='Видео не грузится? Открыть отдельно';links.append(a);
+    }
+  }
+  const s=document.createElement('a');s.href=m.source;s.target='_blank';s.rel='noopener';s.textContent='Откуда инфа →';links.append(s);
+  if(!seen.includes(d)){seen.push(d);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+  render();$('card').showModal();
+}
+$('close').onclick=()=>{$('card').close();$('media').textContent=''};
+$('card').addEventListener('close',()=>{$('media').textContent=''});
+const colors=['#ff5d6c','#ffd166','#4ee0a0','#6bb8ff'];
+for(let i=0;i<18;i++){const b=document.createElement('b');b.style.setProperty('--c',colors[i%4]);b.style.setProperty('--d',(i%4)*.4+'s');document.querySelector('.lights').append(b)}
+for(let i=0;i<35;i++){const f=document.createElement('i');f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${7+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;$('snow').append(f)}
+refresh();
+setInterval(tick,1000);
+setInterval(()=>{ if(!$('card').open) refresh() },30000);
+setInterval(()=>{ if(loaded&&state.next&&state.next-(Date.now()+offset)<0&&!$('card').open) refresh() },8000);
+</script>
+</body>
+</html>
