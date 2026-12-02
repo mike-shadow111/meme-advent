@@ -14,3 +14,9 @@
 ## Как добавить видео или поменять текст
 Правится приватный `plain.json` (его нет в репо), затем: `ADVENT_KEY=... python tools/encrypt.py plain.json`, commit, push.
 Поле `media`: `{"kind":"vk","url":"https://vk.com/video_ext.php?...","ratio":"h"}`. Разрешены vk.com, vkvideo.ru, www.youtube.com, rutube.ru.
+
+## Свои картинки и видео
+Положите файлы в приватную папку `media/` рядом с `plain.json`, назвав по номеру дня: `05.jpg`, `12.png`, `31.mp4` (jpg, png, webp, gif, mp4, webm, до 4 МБ).
+Запустите `ADVENT_KEY=... python tools/encrypt.py plain.json media`, затем commit и push. Файлы лежат в репо зашифрованными и расшифровываются
+сервером только после полуночи своего дня. Для больших видео вместо файла можно использовать YouTube или Rutube (`"media":{"kind":"embed","url":"..."}`).
+Если медиа нет, в карточке показывается пряничная иллюстрация из эмодзи.
