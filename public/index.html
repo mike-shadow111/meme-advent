@@ -91,7 +91,7 @@ async function refresh(){
     const r=await fetch('/api/state?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw 0;const s=await r.json();
     offset=s.now-Date.now();const grew=s.open!==state.open||!loaded;
-    state=s;loaded=true;if(grew)render();tick();
+    state=s;loaded=true;if(grew)render();tick();if(s.ready===false)$('status').textContent='На сервере нет ключа ADVENT_KEY: добавьте его в Vercel и сделайте Redeploy';
   }catch(e){$('status').textContent='Не получилось загрузить, пробуем ещё раз…'}
 }
 function render(){
@@ -106,7 +106,7 @@ function render(){
   }
 }
 function tick(){
-  if(!loaded)return;
+  if(!loaded||state.ready===false)return;
   if(state.open>=31){$('status').textContent='Все 31 конверт открыты. С Новым годом! 🥂';return}
   const ms=state.next-(Date.now()+offset);
   if(ms<=0){$('status').textContent='Конверт уже в пути, сейчас откроется…';return}
